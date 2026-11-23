@@ -14,7 +14,7 @@ public class WorkflowProcessSchemeConfiguration : IEntityTypeConfiguration<Workf
 {
     public void Configure(EntityTypeBuilder<WorkflowProcessScheme> b)
     {
-        b.ToTable("WorkflowProcessScheme", "dbo");
+        b.ToTable("WorkflowProcessScheme", FSI.Trade.Compliance.Infrastructure.Workflow.WorkflowSchema.Name);
         b.HasKey(x => x.Id);
 
         b.Property(x => x.Id)                     .HasColumnName("Id");

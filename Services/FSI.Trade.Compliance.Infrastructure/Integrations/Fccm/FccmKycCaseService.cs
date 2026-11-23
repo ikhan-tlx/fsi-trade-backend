@@ -372,10 +372,12 @@ public class FccmKycCaseService : IKycCaseService
         };
     }
 
-    public async Task HandleCallbackAsync(KycCaseCallback payload, CancellationToken ct = default)
+    public async Task<KycCallbackResult> HandleCallbackAsync(KycCaseCallback payload, CancellationToken ct = default)
     {
         if (string.IsNullOrWhiteSpace(payload.CaseID))
             throw new ConflictException("invalid_callback", "FCCM callback missing caseID.");
+
+        var result = new KycCallbackResult();
 
         // Load the KycCaseRequest row ONCE (FCCM callback → KYC tracking
         // row → originating transaction id; per FSI direction "we can
@@ -394,9 +396,26 @@ public class FccmKycCaseService : IKycCaseService
         var caseRow = await _db.KycCaseRequests
             .FirstOrDefaultAsync(x => x.FccmCaseId == payload.CaseID, ct);
 
-        await ApplyToKycCaseAsync(payload, caseRow, ct);
-        await ApplyToTradeTransactionAsync(payload, caseRow, ct);
+        var kycReason = await ApplyToKycCaseAsync(payload, caseRow, ct, result);
+        var txnReason = await ApplyToTradeTransactionAsync(payload, caseRow, ct, result);
         await UpsertReviewScheduleAsync(payload, caseRow, ct);
+
+        // Matched = a KYC tracking row existed, or a Trade transaction was linked
+        // (set inside ApplyToTradeTransactionAsync when a transaction id resolves).
+        result.Matched = result.Matched || caseRow is not null;
+
+        var reasons = new List<string>();
+        if (!result.Matched)
+            reasons.Add($"No KYC case or Trade transaction matches caseID '{payload.CaseID}' — nothing to update.");
+        if (!string.IsNullOrEmpty(kycReason)) reasons.Add(kycReason);
+        if (!string.IsNullOrEmpty(txnReason)) reasons.Add(txnReason);
+        result.Detail = string.Join(" ", reasons);
+
+        _log.LogInformation(
+            "FCCM callback {CaseID} action {ActionCode}: applied={Applied} matched={Matched} — {Detail}",
+            payload.CaseID, payload.ActionCode, result.Applied, result.Matched, result.Detail);
+
+        return result;
     }
 
     // -------------------------------------------------------------------
@@ -482,13 +501,13 @@ public class FccmKycCaseService : IKycCaseService
     // -------------------------------------------------------------------
     // (1) KYC case-creation tracking row — original Slice 4 behaviour.
     // -------------------------------------------------------------------
-    private async Task ApplyToKycCaseAsync(KycCaseCallback payload, KycCaseRequest? row, CancellationToken ct)
+    private async Task<string> ApplyToKycCaseAsync(KycCaseCallback payload, KycCaseRequest? row, CancellationToken ct, KycCallbackResult result)
     {
         if (row is null)
         {
             _log.LogDebug("FCCM callback {CaseID} does not match a KycCaseRequest — skipping KYC update.",
                           payload.CaseID);
-            return;
+            return $"No KYC tracking row found for caseID '{payload.CaseID}'.";
         }
 
         // Map upstream action codes to terminal statuses. 30004 = approve,
@@ -512,11 +531,13 @@ public class FccmKycCaseService : IKycCaseService
         {
             _log.LogInformation("FCCM callback action {ActionCode} on KYC case {CaseID} — no KYC transition mapped.",
                                 payload.ActionCode, payload.CaseID);
-            return;
+            return $"KYC case found but action code '{payload.ActionCode}' maps to no KYC transition (expected 30004/30003).";
         }
 
         row.LastUpdatedAt = DateTime.UtcNow;
         await _db.SaveChangesAsync(ct);
+        result.KycCaseUpdated = true;
+        return $"KYC case for caseID '{payload.CaseID}' set to {row.Status}.";
     }
 
     // -------------------------------------------------------------------
@@ -527,7 +548,7 @@ public class FccmKycCaseService : IKycCaseService
     //     APPLICATION_STATUS lookup id to Transaction.Transaction_Status_Lkp
     //     and drops an audit-trail remark.
     // -------------------------------------------------------------------
-    private async Task ApplyToTradeTransactionAsync(KycCaseCallback payload, KycCaseRequest? caseRow, CancellationToken ct)
+    private async Task<string> ApplyToTradeTransactionAsync(KycCaseCallback payload, KycCaseRequest? caseRow, CancellationToken ct, KycCallbackResult result)
     {
         // Map action code → APPLICATION_STATUS Visible_Value via config.
         // Action code is a string per the legacy contract; the config map
@@ -543,7 +564,7 @@ public class FccmKycCaseService : IKycCaseService
             _log.LogInformation(
                 "FCCM callback action {ActionCode} on case {CaseID} — no Trade status mapping configured; skipping Transaction_Status_Lkp update.",
                 payload.ActionCode, payload.CaseID);
-            return;
+            return $"Action code '{payload.ActionCode}' is not mapped to a Trade status (configured codes: {string.Join(", ", _integration.FccmActionCodeStatusMap.Keys)}).";
         }
 
         // Resolve TransactionId via the indexed paths — no JSON_VALUE scan.
@@ -573,8 +594,12 @@ public class FccmKycCaseService : IKycCaseService
         {
             _log.LogDebug("FCCM callback {CaseID} does not match a Trade transaction — skipping status update.",
                           payload.CaseID);
-            return;
+            return $"No Trade transaction is linked to caseID '{payload.CaseID}' (checked KycCaseRequest.Transaction_Id and Transaction.Fccm_Case_Id).";
         }
+
+        // A transaction matched the caseID — even if the status can't be resolved
+        // below, the callback DID hit a real record.
+        result.Matched = true;
 
         // Resolve the target lookup row by (LOOKUP_TYPE='APPLICATION_STATUS',
         // Visible_Value=name). Cross-tenant cascade: prefer caller's tenant
@@ -589,7 +614,7 @@ public class FccmKycCaseService : IKycCaseService
             _log.LogWarning(
                 "FCCM callback {CaseID}: APPLICATION_STATUS Visible_Value='{Status}' not found in TmX_Lookup; cannot update transaction {TransactionId}.",
                 payload.CaseID, targetStatusName, transactionId);
-            return;
+            return $"Action '{payload.ActionCode}' maps to status '{targetStatusName}', but no active APPLICATION_STATUS lookup has that Visible_Value — transaction {transactionId} was NOT updated (check the FccmActionCodeStatusMap value vs TmX_Lookup).";
         }
 
         // Load the transaction row tracked so we can mutate + SaveChanges.
@@ -600,7 +625,7 @@ public class FccmKycCaseService : IKycCaseService
             _log.LogWarning(
                 "FCCM callback {CaseID}: TransactionDetail pointed at Transaction {TransactionId} which no longer exists.",
                 payload.CaseID, txId);
-            return;
+            return $"Linked transaction {txId} no longer exists — not updated.";
         }
 
         var previous = tx.TransactionStatusLkp;
@@ -637,6 +662,9 @@ public class FccmKycCaseService : IKycCaseService
         _log.LogInformation(
             "FCCM callback {CaseID}: transaction {TransactionId} Transaction_Status_Lkp {Previous} → {New} ({StatusName}).",
             payload.CaseID, txId, previous, statusLkpId.Value, targetStatusName);
+
+        result.TransactionUpdated = true;
+        return $"Transaction {txId} status updated to '{targetStatusName}' (Transaction_Status_Lkp {previous} → {statusLkpId.Value}).";
     }
 
     /// <summary>

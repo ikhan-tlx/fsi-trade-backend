@@ -194,22 +194,17 @@ public class CreateTransactionCommandHandler
         // Risk band resolved by external verification (Phase 2); when set it is
         // authoritative over any FE-supplied riskScore for the stored band.
         string? verificationBand = null;
-        if (isKycProduct && !string.IsNullOrWhiteSpace(customerCode))
-        {
-            // Terminal APPLICATION_STATUS ids (id-agnostic across envs; match by
-            // Visible_Value across tenants).
-            var terminalNamesLower = KycTerminalStatusNames
-                .Select(n => n.ToLowerInvariant()).ToArray();
-            var terminalStatusIds = await _db.Lookups.AsNoTracking()
-                .Where(l => l.LookupType == "APPLICATION_STATUS"
-                         && l.IsActive
-                         && l.VisibleValue != null
-                         && terminalNamesLower.Contains(l.VisibleValue.ToLower()))
-                .Select(l => l.Id)
-                .ToListAsync(ct);
 
-            // Same KYC product + same customer, still in a non-terminal status.
-            var activeKyc = await (
+        // Terminal APPLICATION_STATUS ids for the one-active-KYC gate (id-agnostic
+        // across envs; matched by Visible_Value). Computed once and reused by BOTH
+        // the fast pre-check below AND the authoritative, race-safe re-check done
+        // under a per-customer app-lock at insert time (step 3a).
+        List<int> terminalStatusIds = new();
+
+        // Returns this customer's existing non-terminal KYC (same KYC product), or null.
+        async Task<(int TransactionId, string? TransactionNumber)?> FindActiveKycAsync(CancellationToken c)
+        {
+            var hit = await (
                     from t in _db.Transactions.AsNoTracking()
                     join s in _db.TransactionCustomerSnapshots.AsNoTracking()
                         on (int?)t.TransactionId equals s.TransactionId
@@ -218,17 +213,38 @@ public class CreateTransactionCommandHandler
                        && !terminalStatusIds.Contains(t.TransactionStatusLkp)
                     orderby t.TransactionId descending
                     select new { t.TransactionId, t.TransactionNumber })
-                .FirstOrDefaultAsync(ct);
+                .FirstOrDefaultAsync(c);
+            return hit is null ? null : (hit.TransactionId, hit.TransactionNumber);
+        }
 
+        if (isKycProduct && !string.IsNullOrWhiteSpace(customerCode))
+        {
+            // Terminal APPLICATION_STATUS ids (id-agnostic across envs; match by
+            // Visible_Value across tenants).
+            var terminalNamesLower = KycTerminalStatusNames
+                .Select(n => n.ToLowerInvariant()).ToArray();
+            terminalStatusIds = await _db.Lookups.AsNoTracking()
+                .Where(l => l.LookupType == "APPLICATION_STATUS"
+                         && l.IsActive
+                         && l.VisibleValue != null
+                         && terminalNamesLower.Contains(l.VisibleValue.ToLower()))
+                .Select(l => l.Id)
+                .ToListAsync(ct);
+
+            // Fast pre-check (good UX for the common sequential case — fails before
+            // we open a transaction). NOT the race guard: two simultaneous requests
+            // can both pass here, so the authoritative check runs again under a
+            // per-customer app-lock at insert time (step 3a).
+            var activeKyc = await FindActiveKycAsync(ct);
             if (activeKyc is not null)
             {
                 _log.LogInformation(
-                    "KYC active-gate: blocked new KYC create for customer {CustomerCode} — " +
+                    "KYC active-gate (pre-check): blocked new KYC create for customer {CustomerCode} — " +
                     "existing not-yet-finalised KYC TxId={TxId} ({TxNo}).",
-                    customerCode, activeKyc.TransactionId, activeKyc.TransactionNumber);
+                    customerCode, activeKyc.Value.TransactionId, activeKyc.Value.TransactionNumber);
                 throw new ConflictException("kyc_active_exists",
                     $"An active KYC already exists for this customer " +
-                    $"(transaction {activeKyc.TransactionNumber}). It must be finalised " +
+                    $"(transaction {activeKyc.Value.TransactionNumber}). It must be finalised " +
                     $"(Approved or Rejected) before a new KYC can be created.");
             }
 
@@ -273,6 +289,58 @@ public class CreateTransactionCommandHandler
         }
 
         wf.Step("Validation passed (branch mapping, product, sub-product + active-KYC gate).");
+
+        // ---- Serialise concurrent KYC creates per customer (Layer-1 race fix) ----
+        // A SESSION-scoped sp_getapplock keyed on the customer serialises simultaneous
+        // creates: the active-KYC gate is re-checked while holding the lock, so two
+        // requests (double-click / retried webhook) cannot both pass. The lock is held
+        // on an EXPLICITLY-opened connection (EF would otherwise use a different pooled
+        // connection per command, defeating a session lock); it is released after the
+        // insert below, and on any error path when the request's DbContext is disposed
+        // (connection reset clears session locks). No user-initiated DB transaction is
+        // used — that would be rejected by the retry-enabled execution strategy and
+        // would deadlock the workflow engine (which runs on its own connection).
+        var kycCreateLock = isKycProduct && !string.IsNullOrWhiteSpace(customerCode)
+            ? $"kyc-create:{customerCode!.ToLowerInvariant()}"
+            : null;
+        if (kycCreateLock is not null)
+        {
+            await _db.Database.OpenConnectionAsync(ct);
+            try
+            {
+                // THROW turns a lock timeout into a catchable error (no SqlClient types
+                // leak into the Application layer).
+                await _db.Database.ExecuteSqlRawAsync(
+                    "DECLARE @r int; EXEC @r = sp_getapplock @Resource = {0}, @LockMode = N'Exclusive', " +
+                    "@LockOwner = N'Session', @LockTimeout = 15000; " +
+                    "IF @r < 0 THROW 51000, N'kyc_create_lock_unavailable', 1;",
+                    new object[] { kycCreateLock }, ct);
+            }
+            catch (System.Data.Common.DbException ex) when (ex.Message.Contains("kyc_create_lock_unavailable"))
+            {
+                await _db.Database.CloseConnectionAsync();
+                _log.LogWarning(ex, "KYC create: customer lock '{Res}' not acquired within timeout.", kycCreateLock);
+                throw new ConflictException("kyc_create_busy",
+                    "Another KYC creation for this customer is already in progress. Please retry in a moment.");
+            }
+
+            // Authoritative gate, now holding the per-customer lock: a concurrent
+            // request that slipped past the pre-check has, by now, inserted+committed
+            // its KYC, so its row is visible here and we block the duplicate.
+            var lockedActiveKyc = await FindActiveKycAsync(ct);
+            if (lockedActiveKyc is not null)
+            {
+                await _db.Database.CloseConnectionAsync();   // releases the session lock
+                _log.LogInformation(
+                    "KYC active-gate (locked): blocked new KYC create for customer {CustomerCode} — " +
+                    "existing not-yet-finalised KYC TxId={TxId} ({TxNo}).",
+                    customerCode, lockedActiveKyc.Value.TransactionId, lockedActiveKyc.Value.TransactionNumber);
+                throw new ConflictException("kyc_active_exists",
+                    $"An active KYC already exists for this customer " +
+                    $"(transaction {lockedActiveKyc.Value.TransactionNumber}). It must be finalised " +
+                    $"(Approved or Rejected) before a new KYC can be created.");
+            }
+        }
 
         // 3. Generate server-side IDs.
         var processInstanceId = Guid.NewGuid();
@@ -416,6 +484,15 @@ public class CreateTransactionCommandHandler
             }
         }
 
+        // Release the per-customer create lock now that the transaction + snapshot are
+        // persisted. Closing the explicitly-opened connection returns it to the pool,
+        // whose reset clears the session-scoped app-lock. A concurrent same-customer
+        // create can now proceed, re-check, see this committed KYC, and be rejected.
+        // (On any earlier throw the lock releases when the request's DbContext is
+        // disposed.) We release BEFORE the workflow so the lock window stays tight.
+        if (kycCreateLock is not null)
+            await _db.Database.CloseConnectionAsync();
+
         // 6. Kick off workflow if the product has a scheme code. Sync — caller
         //    waits because the FE needs the workflow snapshot in the response.
         var schemeCode = product.WorkflowSchemeCode?.Trim();
@@ -451,8 +528,16 @@ public class CreateTransactionCommandHandler
                 wf.EndFailure("Workflow initialization", ex.Message);
                 _log.LogError(ex,
                     "Workflow init FAILED for transaction {TransactionId} (scheme '{SchemeCode}', processInstanceId {ProcessInstanceId}). " +
-                    "The transaction row exists in DB with IsWorkflowAttached=false. Manual cleanup or re-attach required.",
+                    "Compensating: deleting the just-created Draft so no orphan row is left behind.",
                     tx.TransactionId, schemeCode, processInstanceId);
+
+                // Layer-1 completion: the create is NOT wrapped in a DB transaction (the
+                // context's retry strategy forbids user transactions, and a transaction
+                // across the workflow engine would deadlock). So on a post-insert failure
+                // we COMPENSATE — delete the Draft + its snapshot/detail (and any workflow
+                // rows) — making create all-or-nothing from the caller's point of view.
+                await CompensateFailedCreateAsync(tx.TransactionId, processInstanceId);
+
                 throw;
             }
         }
@@ -466,5 +551,57 @@ public class CreateTransactionCommandHandler
         // 7. Return the canonical detail shape — reuses our existing GET handler
         //    so the create response and the page-open response are byte-identical.
         return await _mediator.Send(new GetTransactionByIdQuery(tx.TransactionId), ct);
+    }
+
+    /// <summary>
+    /// Compensating cleanup for a create that inserted its transaction row but then
+    /// failed (e.g. workflow init threw). Removes the Draft + its snapshot/detail so no
+    /// orphan appears in the Trade Repository, then best-effort removes any workflow rows
+    /// the engine wrote for the process. The create is NOT wrapped in a DB transaction
+    /// (the context's retry strategy forbids user transactions, and a transaction held
+    /// across the workflow engine would deadlock it), so this compensation is what makes
+    /// create all-or-nothing from the caller's point of view. Runs WITHOUT the request's
+    /// CancellationToken so it still completes if the original failure cancelled it; a
+    /// cleanup failure is logged and never masks the original create exception.
+    /// </summary>
+    private async Task CompensateFailedCreateAsync(int transactionId, Guid processInstanceId)
+    {
+        // 1. Remove the visible Draft + its direct children (FK order: children first).
+        try
+        {
+            await _db.Database.ExecuteSqlRawAsync(
+                "DELETE FROM dbo.TmX_Transaction_Detail WHERE Transaction_Id = {0};", transactionId);
+            await _db.Database.ExecuteSqlRawAsync(
+                "DELETE FROM dbo.TmX_Customer_Master WHERE Transaction_Id = {0};", transactionId);
+            await _db.Database.ExecuteSqlRawAsync(
+                "DELETE FROM dbo.TmX_Transaction WHERE Transaction_Id = {0};", transactionId);
+            _log.LogInformation(
+                "Compensating delete done — transaction {TransactionId} removed; no orphan Draft left behind.",
+                transactionId);
+        }
+        catch (Exception cleanupEx)
+        {
+            _log.LogError(cleanupEx,
+                "Compensating delete FAILED for transaction {TransactionId}; a Draft row may remain and need manual cleanup.",
+                transactionId);
+        }
+
+        // 2. Best-effort: remove any workflow rows the engine wrote before failing.
+        //    Fully isolated — a failure here is harmless (the Draft is already gone).
+        try
+        {
+            await _db.Database.ExecuteSqlRawAsync(
+                "IF OBJECT_ID('dbo.WorkflowProcessTransitionHistory') IS NOT NULL DELETE FROM dbo.WorkflowProcessTransitionHistory WHERE ProcessId = {0};", processInstanceId);
+            await _db.Database.ExecuteSqlRawAsync(
+                "IF OBJECT_ID('dbo.WorkflowInbox') IS NOT NULL DELETE FROM dbo.WorkflowInbox WHERE ProcessId = {0};", processInstanceId);
+            await _db.Database.ExecuteSqlRawAsync(
+                "IF OBJECT_ID('dbo.WorkflowProcessInstance') IS NOT NULL DELETE FROM dbo.WorkflowProcessInstance WHERE Id = {0};", processInstanceId);
+        }
+        catch (Exception wfEx)
+        {
+            _log.LogWarning(wfEx,
+                "Compensating workflow-row cleanup for process {ProcessInstanceId} failed (harmless — Draft already removed).",
+                processInstanceId);
+        }
     }
 }

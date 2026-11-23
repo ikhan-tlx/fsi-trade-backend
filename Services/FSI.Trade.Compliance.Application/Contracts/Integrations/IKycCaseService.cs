@@ -32,8 +32,32 @@ public interface IKycCaseService
     /// (approve / reject). Updates local state. The endpoint that calls this
     /// is anonymous (FCCM has no JWT); authenticate the payload via
     /// <c>Auth:FccmCallbackSharedSecret</c> header.
+    ///
+    /// Returns a <see cref="KycCallbackResult"/> that explains exactly what the
+    /// callback did — and, critically, WHY nothing changed when it didn't
+    /// (unknown caseID, unmapped action code, unresolved status). The old
+    /// contract returned void, so a callback that matched nothing still looked
+    /// like success; the result makes a no-op self-diagnosing.
     /// </summary>
-    Task                         HandleCallbackAsync(KycCaseCallback payload, CancellationToken ct = default);
+    Task<KycCallbackResult>      HandleCallbackAsync(KycCaseCallback payload, CancellationToken ct = default);
+}
+
+/// <summary>
+/// Outcome of an FCCM callback. <see cref="Applied"/> is true only when a real
+/// state change was persisted. <see cref="Detail"/> is a human-readable summary
+/// — the root-cause description when nothing updated (surfaced in the callback
+/// HTTP response so the caller/log can see why a 200 had no effect).
+/// </summary>
+public class KycCallbackResult
+{
+    /// <summary>A KYC tracking row and/or a Trade transaction matched the caseID.</summary>
+    public bool   Matched            { get; set; }
+    public bool   KycCaseUpdated     { get; set; }
+    public bool   TransactionUpdated { get; set; }
+    /// <summary>True when any state change was persisted (KYC row and/or transaction).</summary>
+    public bool   Applied            => KycCaseUpdated || TransactionUpdated;
+    /// <summary>One or more sentences: what happened, or why nothing did.</summary>
+    public string Detail             { get; set; } = "";
 }
 
 public class KycCaseSubmissionRequest

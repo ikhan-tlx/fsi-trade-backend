@@ -13,7 +13,7 @@ public class WorkflowProcessTransitionHistoryConfiguration
 {
     public void Configure(EntityTypeBuilder<WorkflowProcessTransitionHistory> b)
     {
-        b.ToTable("WorkflowProcessTransitionHistory", "dbo");
+        b.ToTable("WorkflowProcessTransitionHistory", FSI.Trade.Compliance.Infrastructure.Workflow.WorkflowSchema.Name);
         b.HasKey(x => x.Id);
 
         b.Property(x => x.Id)                  .HasColumnName("Id");

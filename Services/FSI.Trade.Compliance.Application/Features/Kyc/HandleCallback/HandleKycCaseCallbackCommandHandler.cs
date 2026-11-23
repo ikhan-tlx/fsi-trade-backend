@@ -3,19 +3,18 @@ using MediatR;
 
 namespace FSI.Trade.Compliance.Application.Features.Kyc.HandleCallback;
 
-public class HandleKycCaseCallbackCommandHandler : IRequestHandler<HandleKycCaseCallbackCommand, Unit>
+public class HandleKycCaseCallbackCommandHandler : IRequestHandler<HandleKycCaseCallbackCommand, KycCallbackResult>
 {
     private readonly IKycCaseService _cases;
     public HandleKycCaseCallbackCommandHandler(IKycCaseService cases) => _cases = cases;
 
-    public async Task<Unit> Handle(HandleKycCaseCallbackCommand req, CancellationToken ct)
+    public async Task<KycCallbackResult> Handle(HandleKycCaseCallbackCommand req, CancellationToken ct)
     {
-        await _cases.HandleCallbackAsync(new KycCaseCallback
+        return await _cases.HandleCallbackAsync(new KycCaseCallback
         {
             CaseID       = req.caseID,
             ActionCode   = req.actionCode,
             ActionReason = req.actionReason
         }, ct);
-        return Unit.Value;
     }
 }

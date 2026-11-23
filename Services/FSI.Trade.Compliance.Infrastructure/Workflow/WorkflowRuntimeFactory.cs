@@ -64,7 +64,9 @@ public class WorkflowRuntimeFactory
             // + MSSQLProvider chain (all-caps class name in v3.x), plus a
             // separate persistence provider on the runtime. Matches the
             // working sample app's WorkflowInit exactly.
-            var schemePersistence = new MSSQLProvider(connStr);
+            // All engine objects live in the dedicated schema (DB cleanup
+            // Phase 1) — v3.5.0 ctor: MSSQLProvider(connectionString, schema).
+            var schemePersistence = new MSSQLProvider(connStr, WorkflowSchema.Name);
             var builder = new WorkflowBuilder<XElement>(
                                 schemePersistence,
                                 new XmlWorkflowParser(),
@@ -75,7 +77,7 @@ public class WorkflowRuntimeFactory
                 .WithBuilder(builder)
                 .WithActionProvider(actions)
                 .WithRuleProvider(rules)
-                .WithPersistenceProvider(new MSSQLProvider(connStr))
+                .WithPersistenceProvider(new MSSQLProvider(connStr, WorkflowSchema.Name))
                 .WithTimerManager(new TimerManager())
                 .WithBus(new NullBus())
                 .SwitchAutoUpdateSchemeBeforeGetAvailableCommandsOn()

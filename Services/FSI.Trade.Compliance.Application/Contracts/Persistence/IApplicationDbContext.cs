@@ -105,4 +105,13 @@ public interface IApplicationDbContext
     DbSet<Domain.Entities.Configuration.ConfigurationHistory>    ConfigurationHistories   { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// EF Core database facade — exposes explicit transactions and raw-SQL execution
+    /// (<c>BeginTransactionAsync</c>, <c>SqlQueryRaw</c>). Needed by handlers that must
+    /// serialise a check-then-insert atomically (e.g. the KYC create gate uses a
+    /// transaction-scoped <c>sp_getapplock</c> so two concurrent creates for the same
+    /// customer cannot both pass). <see cref="DbContext"/> satisfies this implicitly.
+    /// </summary>
+    Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade Database { get; }
 }

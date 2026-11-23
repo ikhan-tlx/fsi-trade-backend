@@ -115,7 +115,20 @@ public class KycCaseController : ControllerBase
         CancellationToken ct)
     {
         cmd ??= new HandleKycCaseCallbackCommand();
-        await _mediator.Send(cmd, ct);
-        return Ok(ResponseViewModel<object>.Ok(new { received = true }));
+        var outcome = await _mediator.Send(cmd, ct);
+        // Always HTTP 200 (FCCM treats non-200 as a delivery failure and retries),
+        // but the body now reports whether a state change was actually APPLIED and,
+        // when it wasn't, the root-cause DETAIL (unknown caseID, unmapped action
+        // code, unresolved status …). So a "received but nothing happened" callback
+        // is self-diagnosing instead of an opaque { received: true }.
+        return Ok(ResponseViewModel<object>.Ok(new
+        {
+            received           = true,
+            applied            = outcome.Applied,
+            matched            = outcome.Matched,
+            kycCaseUpdated     = outcome.KycCaseUpdated,
+            transactionUpdated = outcome.TransactionUpdated,
+            detail             = outcome.Detail
+        }));
     }
 }

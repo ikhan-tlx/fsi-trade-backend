@@ -1,3 +1,4 @@
+using FSI.Trade.Compliance.Application.Contracts.Integrations;
 using MediatR;
 
 namespace FSI.Trade.Compliance.Application.Features.Kyc.HandleCallback;
@@ -18,7 +19,7 @@ namespace FSI.Trade.Compliance.Application.Features.Kyc.HandleCallback;
 ///         in the new BE until a corresponding workflow command exists).</item>
 /// </list>
 /// </summary>
-public class HandleKycCaseCallbackCommand : IRequest<Unit>
+public class HandleKycCaseCallbackCommand : IRequest<KycCallbackResult>
 {
     public string?  caseID       { get; set; }
     public string?  actionCode   { get; set; }       // string per legacy contract; matches FCCM wire payload

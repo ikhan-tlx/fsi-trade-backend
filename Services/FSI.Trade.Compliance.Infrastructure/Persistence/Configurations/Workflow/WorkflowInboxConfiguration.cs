@@ -8,7 +8,7 @@ public class WorkflowInboxConfiguration : IEntityTypeConfiguration<WorkflowInbox
 {
     public void Configure(EntityTypeBuilder<WorkflowInbox> b)
     {
-        b.ToTable("WorkflowInbox", "dbo");
+        b.ToTable("WorkflowInbox", FSI.Trade.Compliance.Infrastructure.Workflow.WorkflowSchema.Name);
         b.HasKey(x => x.Id);
 
         b.Property(x => x.Id)                .HasColumnName("Id");
