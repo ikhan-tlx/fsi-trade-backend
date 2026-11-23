@@ -31,6 +31,8 @@ public class ListBranchLovQueryHandler : IRequestHandler<ListBranchLovQuery, IRe
         return await (
             from m in _db.CompanyBranchUserMappings.AsNoTracking()
             join b in _db.CompanyBranches.AsNoTracking() on m.CompanyBranchId equals b.CompanyBranchId
+            join loc in _db.Locations.AsNoTracking() on b.LocationId equals loc.Id into locs
+            from loc in locs.DefaultIfEmpty()
             where m.UserId             == userId
                && m.ActiveFlag
                && m.EffectiveStartDate <= now
@@ -38,6 +40,13 @@ public class ListBranchLovQueryHandler : IRequestHandler<ListBranchLovQuery, IRe
                && b.ActiveFlag
                && b.EffectiveStartDate <= now
                && b.EffectiveEndDate   >= now
+               // Also hide branches whose LOCATION is inactive (report: "branch/
+               // location whose status is inactive"). Branches with no location are
+               // unaffected.
+               && (b.LocationId == null
+                   || (loc != null && loc.ActiveFlag
+                       && loc.EffectiveStartDate <= now
+                       && loc.EffectiveEndDate   >= now))
             orderby b.BranchName
             select new BranchLovItemDto
             {

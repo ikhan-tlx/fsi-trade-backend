@@ -25,14 +25,30 @@ public class ListProductsByBranchQueryHandler
         var userId = _current.UserId
                      ?? throw new AuthenticationException("unauthenticated", "Product LOV requires an authenticated caller.");
 
-        // The branch must be one the caller is actively mapped to — a user may only
-        // pick products for their own branch. Unknown / foreign branch → empty.
-        var ownsBranch = await _db.CompanyBranchUserMappings.AsNoTracking().AnyAsync(m =>
-            m.UserId == userId
-            && m.CompanyBranchId     == req.BranchId
-            && m.ActiveFlag
-            && m.EffectiveStartDate  <= now
-            && m.EffectiveEndDate    >= now, ct);
+        // The branch must be one the caller is actively mapped to AND itself active
+        // (within its effective window) AND under an active location (if it has one).
+        // Mirrors the branch LOV so an inactive branch / inactive location yields no
+        // products — consistent with it being hidden from the picker (UAT issue: an
+        // inactive branch used to still return products via the mapping-only check).
+        var ownsBranch = await (
+            from m in _db.CompanyBranchUserMappings.AsNoTracking()
+            join b in _db.CompanyBranches.AsNoTracking() on m.CompanyBranchId equals b.CompanyBranchId
+            join loc in _db.Locations.AsNoTracking() on b.LocationId equals loc.Id into locs
+            from loc in locs.DefaultIfEmpty()
+            where m.UserId             == userId
+               && m.CompanyBranchId    == req.BranchId
+               && m.ActiveFlag
+               && m.EffectiveStartDate <= now
+               && m.EffectiveEndDate   >= now
+               && b.ActiveFlag
+               && b.EffectiveStartDate <= now
+               && b.EffectiveEndDate   >= now
+               && (b.LocationId == null
+                   || (loc != null && loc.ActiveFlag
+                       && loc.EffectiveStartDate <= now
+                       && loc.EffectiveEndDate   >= now))
+            select m.CompanyBranchId)
+            .AnyAsync(ct);
         if (!ownsBranch) return Array.Empty<ProductListItemDto>();
 
         // Products this branch is entitled to (active mapping).

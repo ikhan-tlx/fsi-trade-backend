@@ -108,20 +108,38 @@ public class CreateTransactionCommandHandler
 
         if (!isServicePrincipal)
         {
-            var branch = await _db.CompanyBranchUserMappings.AsNoTracking()
-                .Where(m => m.UserId             == userId
-                         && m.CompanyBranchId    == req.companyBranchId
-                         && m.ActiveFlag
-                         && m.EffectiveStartDate <= now
-                         && m.EffectiveEndDate   >= now)
-                .Select(m => new { m.CompanyBranchId })
+            // The branch must be (a) actively mapped to the caller, (b) itself active
+            // within its effective window, and (c) under an active location (if it has
+            // one). This mirrors the branch LOV so a user cannot create a transaction
+            // on a branch (or a branch under a location) that has been deactivated —
+            // consistent with hiding it from the picker. UAT issue: inactive branch
+            // used to still pass here (mapping-only check) yet show an empty form.
+            var branch = await (
+                from m in _db.CompanyBranchUserMappings.AsNoTracking()
+                join b in _db.CompanyBranches.AsNoTracking() on m.CompanyBranchId equals b.CompanyBranchId
+                join loc in _db.Locations.AsNoTracking() on b.LocationId equals loc.Id into locs
+                from loc in locs.DefaultIfEmpty()
+                where m.UserId             == userId
+                   && m.CompanyBranchId    == req.companyBranchId
+                   && m.ActiveFlag
+                   && m.EffectiveStartDate <= now
+                   && m.EffectiveEndDate   >= now
+                   && b.ActiveFlag
+                   && b.EffectiveStartDate <= now
+                   && b.EffectiveEndDate   >= now
+                   && (b.LocationId == null
+                       || (loc != null && loc.ActiveFlag
+                           && loc.EffectiveStartDate <= now
+                           && loc.EffectiveEndDate   >= now))
+                select new { m.CompanyBranchId })
                 .FirstOrDefaultAsync(ct);
 
             if (branch is null)
                 throw new ValidationException(new[]
                 {
                     new ValidationFailure("companyBranchId",
-                        $"User {userId} is not actively mapped to companyBranchId {req.companyBranchId}.")
+                        $"companyBranchId {req.companyBranchId} is not available to user {userId} — " +
+                        "the branch or its location may be inactive, or the user is not actively mapped to it.")
                 });
         }
         else

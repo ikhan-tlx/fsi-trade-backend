@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using FSI.Trade.Compliance.Application.Common.Exceptions;
 using FSI.Trade.Compliance.Application.Contracts.Identity;
 using FSI.Trade.Compliance.Application.Contracts.Persistence;
@@ -77,8 +78,18 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, strin
             CreatedDate         = now
         };
 
+        // The create form (and the maker-checker approval that replays this command)
+        // does not collect a password. When none is supplied, generate a secure
+        // temporary one so the account can be created; FirstPasswordChange=true (set
+        // above) forces a change at first login. The admin hands the user a known
+        // password via POST /User/{id}/ResetPassword — the generated value is never
+        // returned or logged.
+        var passwordToUse = string.IsNullOrWhiteSpace(req.password)
+            ? GenerateTemporaryPassword()
+            : req.password;
+
         // Hashes the password and inserts the row via UserManager + TmxUserStore.
-        var (ok, errors) = await _userAuth.CreateUserAsync(user, req.password, ct);
+        var (ok, errors) = await _userAuth.CreateUserAsync(user, passwordToUse, ct);
         if (!ok)
             throw new ConflictException("user_create_failed", string.Join("; ", errors));
 
@@ -136,5 +147,39 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, strin
         }
 
         return user.Id;
+    }
+
+    /// <summary>
+    /// Generates a cryptographically-secure temporary password used when a user is
+    /// created without one (maker-checker create). Length 20 with guaranteed upper,
+    /// lower, digit and symbol so it comfortably satisfies the Identity policy
+    /// (RequiredLength=6, no complexity) and any stricter future policy. The value is
+    /// never returned or logged — the account is reached via admin ResetPassword +
+    /// enforced first-login change.
+    /// </summary>
+    private static string GenerateTemporaryPassword()
+    {
+        const string upper  = "ABCDEFGHJKLMNPQRSTUVWXYZ";   // no I/O
+        const string lower  = "abcdefghijkmnpqrstuvwxyz";   // no l/o
+        const string digits = "23456789";                   // no 0/1
+        const string symbols = "!@#$%^&*?-_";
+        const string all = upper + lower + digits + symbols;
+
+        var chars = new char[20];
+        // Guarantee at least one of each class.
+        chars[0] = upper[RandomNumberGenerator.GetInt32(upper.Length)];
+        chars[1] = lower[RandomNumberGenerator.GetInt32(lower.Length)];
+        chars[2] = digits[RandomNumberGenerator.GetInt32(digits.Length)];
+        chars[3] = symbols[RandomNumberGenerator.GetInt32(symbols.Length)];
+        for (var i = 4; i < chars.Length; i++)
+            chars[i] = all[RandomNumberGenerator.GetInt32(all.Length)];
+
+        // Fisher–Yates shuffle so the guaranteed classes aren't always in front.
+        for (var i = chars.Length - 1; i > 0; i--)
+        {
+            var j = RandomNumberGenerator.GetInt32(i + 1);
+            (chars[i], chars[j]) = (chars[j], chars[i]);
+        }
+        return new string(chars);
     }
 }
