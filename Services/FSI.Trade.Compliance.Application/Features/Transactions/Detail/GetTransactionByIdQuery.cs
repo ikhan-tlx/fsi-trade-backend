@@ -44,9 +44,9 @@ public class TransactionDetailDto
     public List<CustomerDto>         customers     { get; set; } = new();
     public List<UdfChildDto>         beneficiaries { get; set; } = new();
     public List<UdfChildDto>         stakeholders  { get; set; } = new();
-    public List<ChecklistDto>        checklist     { get; set; } = new();
+    // checklist / deviations removed (DB cleanup wave 5) — legacy payload,
+    // never rendered by the revamped FE.
     public List<RemarkDto>           remarks       { get; set; } = new();
-    public List<DeviationDto>        deviations    { get; set; } = new();
 
     /// <summary>
     /// Slice 8 — every flag scoped to this transaction's product, with
@@ -177,17 +177,6 @@ public class UdfChildDto
     public object? udfData   { get; set; }
 }
 
-public class ChecklistDto
-{
-    public int     applicationChecklistId  { get; set; }
-    public int?    tabId                   { get; set; }
-    public int?    checklistTypeLkp        { get; set; }
-    public string? attachmentUrl           { get; set; }
-    public bool?   verificationRequired    { get; set; }
-    public int?    verificationOutcomeLkp  { get; set; }
-    public string? userId                  { get; set; }
-}
-
 public class RemarkDto
 {
     public int       applicationRemarkId  { get; set; }
@@ -197,17 +186,6 @@ public class RemarkDto
     public string    userId               { get; set; } = "";
     public DateTime  createdDate          { get; set; }
     public string    createdBy            { get; set; } = "";
-}
-
-public class DeviationDto
-{
-    public int     deviationId    { get; set; }
-    public int?    approvalId     { get; set; }
-    public string? creator        { get; set; }
-    public string? ruleName       { get; set; }
-    public string? ruleMessage    { get; set; }
-    public int?    deviationAction{ get; set; }
-    public string? userId         { get; set; }
 }
 
 public class WorkflowSnapshotDto

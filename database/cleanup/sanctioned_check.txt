@@ -1,0 +1,10 @@
+Code Name
+---- ----
+AD Andorra
+AE United Arab Emirates
+AF Afghan
+AG Antigua and Barbuda
+AI Anguilla
+total
+-----
+82

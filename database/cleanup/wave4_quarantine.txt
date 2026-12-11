@@ -1,0 +1,7 @@
+name objects
+---- -------
+dbo 87
+workflow 16
+graveyard 307
+
+(3 rows affected)

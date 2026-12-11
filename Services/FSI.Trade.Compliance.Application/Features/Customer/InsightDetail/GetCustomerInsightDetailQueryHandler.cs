@@ -210,8 +210,17 @@ public class GetCustomerInsightDetailQueryHandler
         };
         if (countryCounts.Count > 0)
         {
-            var sanctioned = (await _db.SanctionedCountries.AsNoTracking()
-                .Select(s => new { s.IsoCountryCode, s.CountryName }).ToListAsync(ct));
+            // DB cleanup wave 4: REPO_SANCTIONED_COUNTRIES retired — read the migrated
+            // SANCTIONED_COUNTRIES list from the normalized reference model instead
+            // (same source the auto-flag engine resolves lists from; Code = ISO code,
+            // Name = country name, synonyms/ISO3 live in Udf_Data and are not matched here —
+            // identical to the old table's IsoCountryCode/CountryName semantics).
+            var sanctioned = await (
+                from ty in _db.ReferenceTypes.AsNoTracking()
+                join m in _db.ReferenceValueTypeMaps.AsNoTracking() on ty.ReferenceTypeId equals m.ReferenceTypeId
+                join v in _db.ReferenceValues.AsNoTracking() on m.ReferenceValueId equals v.ReferenceValueId
+                where ty.TypeCode == "SANCTIONED_COUNTRIES" && ty.ActiveFlag && m.ActiveFlag && v.ActiveFlag
+                select new { IsoCountryCode = v.Code, CountryName = v.Name }).ToListAsync(ct);
             bool IsSanctioned(string c) => sanctioned.Any(s =>
                 string.Equals(s.IsoCountryCode, c, StringComparison.OrdinalIgnoreCase) ||
                 (!string.IsNullOrEmpty(s.CountryName) && s.CountryName.Contains(c, StringComparison.OrdinalIgnoreCase)));

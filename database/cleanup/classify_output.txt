@@ -1,0 +1,676 @@
+verdict type_desc schema_name object_name reason
+------- --------- ----------- ----------- ------
+DROP_CANDIDATE SEQUENCE_OBJECT dbo TmX_Loan_Application_Sequence No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_INLINE_TABLE_VALUED_FUNCTION dbo Get_Child_Locations_From_Parent No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_INLINE_TABLE_VALUED_FUNCTION dbo GetNMonthSalary No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_INLINE_TABLE_VALUED_FUNCTION dbo string_agg No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_SCALAR_FUNCTION dbo fn_diagramobjects No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_SCALAR_FUNCTION __ShardManagement fnGetStoreVersionMajorLocal No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_SCALAR_FUNCTION dbo GetRoleFromState No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_SCALAR_FUNCTION dbo RemoveCharSpecialSymbolValue No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo BATCH_PROCEDURE No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo CBS_REQUEST No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo DropWorkflowInbox No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo DropWorkflowProcess No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_alterdiagram No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_application_status_report No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo SP_Attached_Application_Details No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_creatediagram No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_credit_summary No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_daily_credit_report No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_dashboard_branch_account_applications No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_dashboard_branch_application_status No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_dashboard_branchwise_descripancies No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_dashboard_chronic_accounts No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_dashboard_chronic_accounts_details No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_dashboard_pending_app_details No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_dashboard_pending_applications No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_dashboard_role_application_status No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_dashboard_session_history No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_dashboard_user_applications No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_dropdiagram No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_GetLookupByCulture No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo Sp_GetLookupByTypeAndCulture No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_GetNextSequenceValueLoanApplicationNumber No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_GetNextTransactionSequenceNumber No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_GetTabsByCulture No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_GetTanantFieldsByCulture No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_guarantor_summary No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_helpdiagramdefinition No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_helpdiagrams No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_loan_report No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_loan_status_report No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_location_hierarchy No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_operation_report No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_operation_report_consolidated No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_renamediagram No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_session_history_report No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_tat_report No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_tat_summary_report No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo sp_upgraddiagrams No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE __ShardManagement spAddShardLocal No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE __ShardManagement spBulkOperationShardMappingsLocal No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE __ShardManagement spFindShardMappingByKeyLocal No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE __ShardManagement spGetAllShardMappingsLocal No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE __ShardManagement spGetAllShardsLocal No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE __ShardManagement spGetStoreVersionLocalHelper No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE __ShardManagement spKillSessionsForShardMappingLocal No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE __ShardManagement spRemoveShardLocal No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE __ShardManagement spUpdateShardLocal No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE __ShardManagement spValidateShardLocal No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE __ShardManagement spValidateShardMappingLocal No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_STORED_PROCEDURE dbo StagingPROC No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_TABLE_VALUED_FUNCTION dbo fnSplitJson2 No code reference, no dependency from KEEP set
+DROP_CANDIDATE SQL_TABLE_VALUED_FUNCTION dbo Split_String No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE HangFire AggregatedCounter No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo Audit_Log No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo Batch_Data_Insert No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo BRAINS_FCCM_DATA No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE HangFire Counter No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo eCIB_CCP_Installment_Details No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo eCIB_Customer_Address_Details No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo eCIB_Customer_Company_Details No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo eCIB_Customer_Credit_Application_Details No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo eCIB_Customer_Current_Credit_Details No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo eCIB_Customer_Default_Details No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo ETPM_before_aleena_procedure_temp No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE HangFire Hash No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo HS_Code_Pricing No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo ICBC_Payloads No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo Invoice_Store No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE HangFire Job No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE HangFire JobParameter No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE HangFire JobQueue No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo KYCIntegration_URL_Environment No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE HangFire List No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo Loan_App_Log No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo MFCIB_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo Port_check No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo Price_Details No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo REPO_SCREENING_GOODS_bkp No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo SA_AutoSalary_File No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo Scheduler_Log No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE HangFire Schema No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE HangFire Server No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE HangFire Set No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE __ShardManagement ShardMapManagerLocal No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE __ShardManagement ShardMappingsLocal No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE __ShardManagement ShardMapsLocal No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE __ShardManagement ShardsLocal No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE HangFire State No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo sysdiagrams No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo Test_country No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Account No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Account_App_Detl No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Account_Application_Checklist No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Account_Card No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Account_Deposit_Withdrawl_Mode No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Account_KYC No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Account_Pensioner No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Account_SBP_Details No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Address No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Address_Geography No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Application_Checklist_History No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Application_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Attached_Application No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Branch_Parameters No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Bulk_Upload No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Business_Loan_Application_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Business_Loan_Supplier_Buyer_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Business_Monthly_Expense_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Business_Monthly_Income_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Calendar_Schedule No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo tmx_check No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Comments_PJP No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Company_Branch_Tab_Mapping No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Credit_Score No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TMX_Credit_Score_History No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Credit_Score_Question No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Credit_Score_Response No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Credit_Score_Valuation No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Currency No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Currency_Rate No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Custom_Field_Definition No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Customer_Business_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Customer_Business_Partner No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Customer_Expected_City_Transaction No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Customer_Expected_Counter_Party No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Customer_Expected_Country_Transaction No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Customer_Family_Member No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Customer_Profile No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Dayend_Log No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Dayend_Process No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_DBR_Eligibility No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Device No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Device_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Discrepancy_Reason No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_eCIB_Detail_History No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_eCIB_Detail_History_Map No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_eCIB_Product No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TMX_eCIB_Product_Rate No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Entity No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Entity_Privilege_Mapping No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Existing_Account No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Field No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Field_Section_Mapping No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Field_Value_List No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_FieldName_Remediation_Log No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_FieldSeq_Backup_All No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Form No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Form_Section_Mapping No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Geofence No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Geofence_PJP No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Guarantor No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Guarantor_Bank_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Guarantor_Checklist_History No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Guarantor_Guarantee_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Guarantor_Loan_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Holidays No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Insurance No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Insurance_Members No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Lead No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Lead_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Loan_Application_Checklist_History No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Loan_Application_Collateral No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Loan_Application_Compliance_Verification No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Loan_Application_DBR_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Loan_Application_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Loan_Application_PJP No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Loan_Application_PSC_Valuation No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Loan_Application_Purchase_Asset No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Loan_Application_To_Collateral_Mapping No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Loan_Application_To_Guarantor_Mapping No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Loan_Product No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Loan_Product_Checklist No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Loan_Utilization_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Lock_Transactions No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Lookup_10_23 No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Organization No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Organization_Configurations No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Organization_Contact_Persons No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Other_Outstanding_Loan_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Otp No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Payments No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Person No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Person_Address_Contact No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Person_Expense_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Person_Income_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Person_National_Identifier No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Person_Profession_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Person_To_Address_Mapping No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Person_To_Person_Relationship No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Product_Checklist No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Product_Cycle No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Product_Mapping No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Product_Parameters No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Product_Rate_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Product_Rule No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Product_State_Rule_Mapping No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_PSC_Question_Response No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_PSC_Questions_Master No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Role_Branch_Email_Mapping No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Role_Entity_Privilege_Mapping No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_School_Asset_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_School_Grade_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_School_Loan_Application_Detail No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Section No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Section_Entity_Mapping No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Tenant_Field_Setup_23 No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Tenant_Field_Setup_Temp No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo Tmx_Tenant_Field_Setup_Temp$ No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Time_Zone No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Transaction_Detail_STG No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_User_Reconciliation_Log No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo TmX_Workflow_Log No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo Trans_Invoice No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo Transaction_Detail_STG_POSTSCNRO No code reference, no dependency from KEEP set
+DROP_CANDIDATE USER_TABLE dbo update_parents_temp No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo AuditLog_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo SA_Employee_Summary_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Account_Application_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Address_Geography_Self_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Application_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Audit_Trail_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Company_Branch_Detail_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Company_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Currency_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Customer_Information_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Device_User_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Geofence_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Information_Icon_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Lead_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Loan_App_Branch_Report_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Loan_Application_Detail_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Loan_Application_Deviation_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Loan_Application_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo Tmx_Loan_Limit_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Loan_Product_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Loan_Treasury_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Organization_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_PJP_Master_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Product_Rate_Detail_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Product_Rule_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Product_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Request_List_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Role_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_User_Information_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Workflow_Application_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Workflow_Application_VW2 No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Workflow_History_VW No code reference, no dependency from KEEP set
+DROP_CANDIDATE VIEW dbo TmX_Workflow_VW No code reference, no dependency from KEEP set
+REVIEW USER_TABLE dbo eCIB_Report_Master Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Account_Application Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Account_Guardian Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Account_Kin Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Advance_Log Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Application_Verification Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Audit_Trail Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Credit_Enquiry_Detail Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Credit_Risk_Profile Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Customer_CRS_IFTR Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Customer_CRS_IFTR_Address_Mapping Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Customer_Detail Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Customer_Existing_Loan Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Customer_FATCA_Detail Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Customer_Financial_Profile Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Customer_Geofence_PJP Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Customer_Introducer Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Customer_Organization_Relation_Mapping Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Customer_Other_Accounts Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Customer_PJP Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Customer_Preference_Rating Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_eCIB_Detail Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Entity_Contact_Person Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Geo_Tracking Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Guarantor_Checklist Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Loan_Application Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Loan_Application_Checklist Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Loan_Application_Deviation Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Loan_Application_Deviation_Approval Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Loan_Application_Recommendation Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Loan_Application_Remark Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Loan_Limit Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Locale Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Module Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_PJP_Cluster Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_PJP_Cluster_Customer_Mapping Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_PJP_Master Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Request_Execution Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Request_Type Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Salaries Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Session_History Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Smart_Advance Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Status_Code Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_Tenant Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_User_Active_Token Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_User_Device Not referenced by code, BUT accessed in last 30 days — investigate
+REVIEW USER_TABLE dbo TmX_User_National_Identifier_Mapping Not referenced by code, BUT accessed in last 30 days — investigate
+KEEP SEQUENCE_OBJECT dbo TmX_Transaction_Sequence Code analysis: raw SQL NEXT VALUE FOR
+KEEP SQL_STORED_PROCEDURE dbo sp_customer_report Report allowlist SP (TmX_Lookup REPORT_TYPE)
+KEEP SQL_STORED_PROCEDURE dbo sp_hs_code_details_report Report allowlist SP (TmX_Lookup REPORT_TYPE)
+KEEP SQL_STORED_PROCEDURE dbo sp_kyc_report Report allowlist SP (TmX_Lookup REPORT_TYPE)
+KEEP SQL_STORED_PROCEDURE dbo sp_tbml_report Report allowlist SP (TmX_Lookup REPORT_TYPE)
+KEEP SQL_STORED_PROCEDURE workflow spWorkflowProcessResetRunningStatus OptimaJet workflow engine object
+KEEP SYNONYM dbo spWorkflowProcessResetRunningStatus OptimaJet workflow engine object
+KEEP SYNONYM dbo WorkflowGlobalParameter OptimaJet workflow engine object
+KEEP SYNONYM dbo WorkflowInbox OptimaJet workflow engine object
+KEEP SYNONYM dbo WorkflowProcessInstance OptimaJet workflow engine object
+KEEP SYNONYM dbo WorkflowProcessInstancePersistence OptimaJet workflow engine object
+KEEP SYNONYM dbo WorkflowProcessInstanceStatus OptimaJet workflow engine object
+KEEP SYNONYM dbo WorkflowProcessScheme OptimaJet workflow engine object
+KEEP SYNONYM dbo WorkflowProcessScheme_bak_20260623_1604 OptimaJet workflow engine object
+KEEP SYNONYM dbo WorkflowProcessScheme_bak_20260623_1740 OptimaJet workflow engine object
+KEEP SYNONYM dbo WorkflowProcessScheme_bak_20260623_1758 OptimaJet workflow engine object
+KEEP SYNONYM dbo WorkflowProcessTimer OptimaJet workflow engine object
+KEEP SYNONYM dbo WorkflowProcessTransitionHistory OptimaJet workflow engine object
+KEEP SYNONYM dbo WorkflowScheme OptimaJet workflow engine object
+KEEP SYNONYM dbo WorkflowScheme_bak_20260623_1604 OptimaJet workflow engine object
+KEEP SYNONYM dbo WorkflowScheme_bak_20260623_1740 OptimaJet workflow engine object
+KEEP SYNONYM dbo WorkflowScheme_bak_20260623_1758 OptimaJet workflow engine object
+KEEP USER_TABLE dbo Cstm_Brains Code analysis: EF
+KEEP USER_TABLE dbo KycCaseRequest Code analysis: EF
+KEEP USER_TABLE dbo Password_Change_Audit_Trail Code analysis: EF
+KEEP USER_TABLE dbo RefreshTokens Code analysis: EF
+KEEP USER_TABLE dbo REPO_SANCTIONED_COUNTRIES Code analysis: EF
+KEEP USER_TABLE dbo REPO_SCREENING_GOODS Code analysis: EF-keyless
+KEEP USER_TABLE dbo Table2Lkup Referenced by KEEP object: HSCode_Details_Lkp_v
+KEEP USER_TABLE dbo TmX_Application_Checklist Code analysis: EF
+KEEP USER_TABLE dbo TmX_Application_Deviation Referenced by KEEP object: TmX_Application_Deviation_VW
+KEEP USER_TABLE dbo TmX_Application_Deviation_Approval Referenced by KEEP object: TmX_Application_Deviation_VW
+KEEP USER_TABLE dbo TmX_Application_Remark Code analysis: EF
+KEEP USER_TABLE dbo TmX_Audit_Log Code analysis: EF
+KEEP USER_TABLE dbo TmX_AutoFlag_Job Code analysis: EF
+KEEP USER_TABLE dbo TmX_Beneficiary_Detail Code analysis: EF
+KEEP USER_TABLE dbo TmX_Branch_Products_Mapping Code analysis: EF
+KEEP USER_TABLE dbo TmX_Company Code analysis: EF
+KEEP USER_TABLE dbo TmX_Company_Branch Code analysis: EF
+KEEP USER_TABLE dbo TmX_Company_Branch_Users_Mapping Code analysis: EF
+KEEP USER_TABLE dbo TmX_Configuration Code analysis: EF
+KEEP USER_TABLE dbo TmX_Configuration_Category Code analysis: EF
+KEEP USER_TABLE dbo TmX_Configuration_Definition Code analysis: EF
+KEEP USER_TABLE dbo TmX_Configuration_History Code analysis: EF
+KEEP USER_TABLE dbo TmX_Configuration_Value Code analysis: EF
+KEEP USER_TABLE dbo TmX_Customer_Banking_Details Code analysis: EF
+KEEP USER_TABLE dbo TmX_Customer_Insight_Daily Code analysis: EF
+KEEP USER_TABLE dbo TmX_Customer_Master Code analysis: EF
+KEEP USER_TABLE dbo TmX_Customer_Review_History Code analysis: EF
+KEEP USER_TABLE dbo TmX_Customer_Review_Schedule Code analysis: EF
+KEEP USER_TABLE dbo TmX_Document Code analysis: EF
+KEEP USER_TABLE dbo TmX_Entity_Tab_Product_Mapping Code analysis: EF
+KEEP USER_TABLE dbo TmX_Flag_Catalogue Code analysis: EF
+KEEP USER_TABLE dbo TmX_Flag_Catalogue_Locale Code analysis: EF
+KEEP USER_TABLE dbo TmX_Flag_Rule Code analysis: EF
+KEEP USER_TABLE dbo TmX_Flag_Scope Code analysis: EF
+KEEP USER_TABLE dbo TmX_Location Code analysis: EF
+KEEP USER_TABLE dbo TmX_Login_Audit Code analysis: EF
+KEEP USER_TABLE dbo TmX_Lookup Code analysis: EF
+KEEP USER_TABLE dbo TmX_Lookup_Type Code analysis: EF
+KEEP USER_TABLE dbo TmX_Notification Code analysis: EF
+KEEP USER_TABLE dbo TmX_Notification_Pref Code analysis: EF
+KEEP USER_TABLE dbo TmX_Privilege Code analysis: EF
+KEEP USER_TABLE dbo TmX_Product Code analysis: EF
+KEEP USER_TABLE dbo TmX_Reference_List Code analysis: EF-phase2
+KEEP USER_TABLE dbo TmX_Reference_List_Value Code analysis: EF-phase2
+KEEP USER_TABLE dbo TmX_Reference_Type Code analysis: EF
+KEEP USER_TABLE dbo TmX_Reference_Value Code analysis: EF
+KEEP USER_TABLE dbo TmX_Reference_Value_Type_Map Code analysis: EF
+KEEP USER_TABLE dbo TmX_Request Code analysis: EF
+KEEP USER_TABLE dbo TmX_Role Code analysis: EF
+KEEP USER_TABLE dbo TmX_Role_Privilege_Mapping Code analysis: EF
+KEEP USER_TABLE dbo TmX_Tab Code analysis: EF
+KEEP USER_TABLE dbo TmX_Template Code analysis: EF
+KEEP USER_TABLE dbo TmX_Tenant_Field_Setup Code analysis: EF
+KEEP USER_TABLE dbo TmX_Transaction Code analysis: EF
+KEEP USER_TABLE dbo TmX_Transaction_Detail Code analysis: EF
+KEEP USER_TABLE dbo TmX_Transaction_Document Code analysis: EF
+KEEP USER_TABLE dbo TmX_Transaction_Flag Code analysis: EF
+KEEP USER_TABLE dbo TmX_Transaction_Flag_History Code analysis: EF
+KEEP USER_TABLE dbo TmX_Transaction_Stakeholder Code analysis: EF
+KEEP USER_TABLE dbo TmX_User Code analysis: EF
+KEEP USER_TABLE dbo TmX_User_Holiday Code analysis: EF
+KEEP USER_TABLE dbo TmX_User_Otp Code analysis: EF
+KEEP USER_TABLE dbo TmX_User_Role_Mapping Code analysis: EF
+KEEP USER_TABLE dbo UserDevices Code analysis: EF
+KEEP USER_TABLE workflow WorkflowGlobalParameter OptimaJet workflow engine object
+KEEP USER_TABLE workflow WorkflowInbox OptimaJet workflow engine object
+KEEP USER_TABLE workflow WorkflowProcessInstance OptimaJet workflow engine object
+KEEP USER_TABLE workflow WorkflowProcessInstancePersistence OptimaJet workflow engine object
+KEEP USER_TABLE workflow WorkflowProcessInstanceStatus OptimaJet workflow engine object
+KEEP USER_TABLE workflow WorkflowProcessScheme OptimaJet workflow engine object
+KEEP USER_TABLE workflow WorkflowProcessScheme_bak_20260623_1604 OptimaJet workflow engine object
+KEEP USER_TABLE workflow WorkflowProcessScheme_bak_20260623_1740 OptimaJet workflow engine object
+KEEP USER_TABLE workflow WorkflowProcessScheme_bak_20260623_1758 OptimaJet workflow engine object
+KEEP USER_TABLE workflow WorkflowProcessTimer OptimaJet workflow engine object
+KEEP USER_TABLE workflow WorkflowProcessTransitionHistory OptimaJet workflow engine object
+KEEP USER_TABLE workflow WorkflowScheme OptimaJet workflow engine object
+KEEP USER_TABLE workflow WorkflowScheme_bak_20260623_1604 OptimaJet workflow engine object
+KEEP USER_TABLE workflow WorkflowScheme_bak_20260623_1740 OptimaJet workflow engine object
+KEEP USER_TABLE workflow WorkflowScheme_bak_20260623_1758 OptimaJet workflow engine object
+KEEP VIEW dbo HSCode_Details_Lkp_v Referenced by KEEP object: sp_hs_code_details_report
+KEEP VIEW dbo HSCode_Details_v Referenced by KEEP object: HSCode_Details_Lkp_v
+KEEP VIEW dbo TmX_Application_Deviation_VW Code analysis: EF view
+KEEP VIEW dbo TmX_Transaction_VW Code analysis: EF view
+verdict objects
+------- -------
+DROP_CANDIDATE 258
+KEEP 105
+REVIEW 47
+quarantine_stmt
+---------------
+ALTER SCHEMA graveyard TRANSFER [dbo].[BATCH_PROCEDURE];
+ALTER SCHEMA graveyard TRANSFER [dbo].[CBS_REQUEST];
+ALTER SCHEMA graveyard TRANSFER [dbo].[DropWorkflowInbox];
+ALTER SCHEMA graveyard TRANSFER [dbo].[DropWorkflowProcess];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_alterdiagram];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_application_status_report];
+ALTER SCHEMA graveyard TRANSFER [dbo].[SP_Attached_Application_Details];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_creatediagram];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_credit_summary];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_daily_credit_report];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_dashboard_branch_account_applications];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_dashboard_branch_application_status];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_dashboard_branchwise_descripancies];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_dashboard_chronic_accounts];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_dashboard_chronic_accounts_details];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_dashboard_pending_app_details];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_dashboard_pending_applications];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_dashboard_role_application_status];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_dashboard_session_history];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_dashboard_user_applications];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_dropdiagram];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_GetLookupByCulture];
+ALTER SCHEMA graveyard TRANSFER [dbo].[Sp_GetLookupByTypeAndCulture];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_GetNextSequenceValueLoanApplicationNumber];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_GetNextTransactionSequenceNumber];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_GetTabsByCulture];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_GetTanantFieldsByCulture];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_guarantor_summary];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_helpdiagramdefinition];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_helpdiagrams];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_loan_report];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_loan_status_report];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_location_hierarchy];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_operation_report];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_operation_report_consolidated];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_renamediagram];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_session_history_report];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_tat_report];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_tat_summary_report];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sp_upgraddiagrams];
+ALTER SCHEMA graveyard TRANSFER [__ShardManagement].[spAddShardLocal];
+ALTER SCHEMA graveyard TRANSFER [__ShardManagement].[spBulkOperationShardMappingsLocal];
+ALTER SCHEMA graveyard TRANSFER [__ShardManagement].[spFindShardMappingByKeyLocal];
+ALTER SCHEMA graveyard TRANSFER [__ShardManagement].[spGetAllShardMappingsLocal];
+ALTER SCHEMA graveyard TRANSFER [__ShardManagement].[spGetAllShardsLocal];
+ALTER SCHEMA graveyard TRANSFER [__ShardManagement].[spGetStoreVersionLocalHelper];
+ALTER SCHEMA graveyard TRANSFER [__ShardManagement].[spKillSessionsForShardMappingLocal];
+ALTER SCHEMA graveyard TRANSFER [__ShardManagement].[spRemoveShardLocal];
+ALTER SCHEMA graveyard TRANSFER [__ShardManagement].[spUpdateShardLocal];
+ALTER SCHEMA graveyard TRANSFER [__ShardManagement].[spValidateShardLocal];
+ALTER SCHEMA graveyard TRANSFER [__ShardManagement].[spValidateShardMappingLocal];
+ALTER SCHEMA graveyard TRANSFER [dbo].[StagingPROC];
+ALTER SCHEMA graveyard TRANSFER [dbo].[AuditLog_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[SA_Employee_Summary_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Account_Application_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Address_Geography_Self_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Application_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Audit_Trail_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Company_Branch_Detail_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Company_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Currency_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Customer_Information_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Device_User_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Geofence_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Information_Icon_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Lead_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_App_Branch_Report_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Application_Detail_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Application_Deviation_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Application_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[Tmx_Loan_Limit_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Product_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Treasury_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Organization_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_PJP_Master_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Product_Rate_Detail_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Product_Rule_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Product_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Request_List_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Role_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_User_Information_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Workflow_Application_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Workflow_Application_VW2];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Workflow_History_VW];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Workflow_VW];
+ALTER SCHEMA graveyard TRANSFER [HangFire].[AggregatedCounter];
+ALTER SCHEMA graveyard TRANSFER [dbo].[Audit_Log];
+ALTER SCHEMA graveyard TRANSFER [dbo].[Batch_Data_Insert];
+ALTER SCHEMA graveyard TRANSFER [dbo].[BRAINS_FCCM_DATA];
+ALTER SCHEMA graveyard TRANSFER [HangFire].[Counter];
+ALTER SCHEMA graveyard TRANSFER [dbo].[eCIB_CCP_Installment_Details];
+ALTER SCHEMA graveyard TRANSFER [dbo].[eCIB_Customer_Address_Details];
+ALTER SCHEMA graveyard TRANSFER [dbo].[eCIB_Customer_Company_Details];
+ALTER SCHEMA graveyard TRANSFER [dbo].[eCIB_Customer_Credit_Application_Details];
+ALTER SCHEMA graveyard TRANSFER [dbo].[eCIB_Customer_Current_Credit_Details];
+ALTER SCHEMA graveyard TRANSFER [dbo].[eCIB_Customer_Default_Details];
+ALTER SCHEMA graveyard TRANSFER [dbo].[ETPM_before_aleena_procedure_temp];
+ALTER SCHEMA graveyard TRANSFER [dbo].[fn_diagramobjects];
+ALTER SCHEMA graveyard TRANSFER [__ShardManagement].[fnGetStoreVersionMajorLocal];
+ALTER SCHEMA graveyard TRANSFER [dbo].[fnSplitJson2];
+ALTER SCHEMA graveyard TRANSFER [dbo].[Get_Child_Locations_From_Parent];
+ALTER SCHEMA graveyard TRANSFER [dbo].[GetNMonthSalary];
+ALTER SCHEMA graveyard TRANSFER [dbo].[GetRoleFromState];
+ALTER SCHEMA graveyard TRANSFER [HangFire].[Hash];
+ALTER SCHEMA graveyard TRANSFER [dbo].[HS_Code_Pricing];
+ALTER SCHEMA graveyard TRANSFER [dbo].[ICBC_Payloads];
+ALTER SCHEMA graveyard TRANSFER [dbo].[Invoice_Store];
+ALTER SCHEMA graveyard TRANSFER [HangFire].[Job];
+ALTER SCHEMA graveyard TRANSFER [HangFire].[JobParameter];
+ALTER SCHEMA graveyard TRANSFER [HangFire].[JobQueue];
+ALTER SCHEMA graveyard TRANSFER [dbo].[KYCIntegration_URL_Environment];
+ALTER SCHEMA graveyard TRANSFER [HangFire].[List];
+ALTER SCHEMA graveyard TRANSFER [dbo].[Loan_App_Log];
+ALTER SCHEMA graveyard TRANSFER [dbo].[MFCIB_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[Port_check];
+ALTER SCHEMA graveyard TRANSFER [dbo].[Price_Details];
+ALTER SCHEMA graveyard TRANSFER [dbo].[RemoveCharSpecialSymbolValue];
+ALTER SCHEMA graveyard TRANSFER [dbo].[REPO_SCREENING_GOODS_bkp];
+ALTER SCHEMA graveyard TRANSFER [dbo].[SA_AutoSalary_File];
+ALTER SCHEMA graveyard TRANSFER [dbo].[Scheduler_Log];
+ALTER SCHEMA graveyard TRANSFER [HangFire].[Schema];
+ALTER SCHEMA graveyard TRANSFER [HangFire].[Server];
+ALTER SCHEMA graveyard TRANSFER [HangFire].[Set];
+ALTER SCHEMA graveyard TRANSFER [__ShardManagement].[ShardMapManagerLocal];
+ALTER SCHEMA graveyard TRANSFER [__ShardManagement].[ShardMappingsLocal];
+ALTER SCHEMA graveyard TRANSFER [__ShardManagement].[ShardMapsLocal];
+ALTER SCHEMA graveyard TRANSFER [__ShardManagement].[ShardsLocal];
+ALTER SCHEMA graveyard TRANSFER [dbo].[Split_String];
+ALTER SCHEMA graveyard TRANSFER [HangFire].[State];
+ALTER SCHEMA graveyard TRANSFER [dbo].[string_agg];
+ALTER SCHEMA graveyard TRANSFER [dbo].[sysdiagrams];
+ALTER SCHEMA graveyard TRANSFER [dbo].[Test_country];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Account];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Account_App_Detl];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Account_Application_Checklist];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Account_Card];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Account_Deposit_Withdrawl_Mode];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Account_KYC];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Account_Pensioner];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Account_SBP_Details];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Address];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Address_Geography];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Application_Checklist_History];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Application_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Attached_Application];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Branch_Parameters];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Bulk_Upload];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Business_Loan_Application_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Business_Loan_Supplier_Buyer_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Business_Monthly_Expense_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Business_Monthly_Income_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Calendar_Schedule];
+ALTER SCHEMA graveyard TRANSFER [dbo].[tmx_check];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Comments_PJP];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Company_Branch_Tab_Mapping];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Credit_Score];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TMX_Credit_Score_History];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Credit_Score_Question];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Credit_Score_Response];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Credit_Score_Valuation];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Currency];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Currency_Rate];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Custom_Field_Definition];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Customer_Business_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Customer_Business_Partner];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Customer_Expected_City_Transaction];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Customer_Expected_Counter_Party];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Customer_Expected_Country_Transaction];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Customer_Family_Member];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Customer_Profile];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Dayend_Log];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Dayend_Process];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_DBR_Eligibility];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Device];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Device_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Discrepancy_Reason];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_eCIB_Detail_History];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_eCIB_Detail_History_Map];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_eCIB_Product];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TMX_eCIB_Product_Rate];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Entity];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Entity_Privilege_Mapping];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Existing_Account];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Field];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Field_Section_Mapping];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Field_Value_List];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_FieldName_Remediation_Log];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_FieldSeq_Backup_All];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Form];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Form_Section_Mapping];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Geofence];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Geofence_PJP];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Guarantor];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Guarantor_Bank_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Guarantor_Checklist_History];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Guarantor_Guarantee_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Guarantor_Loan_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Holidays];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Insurance];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Insurance_Members];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Lead];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Lead_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Application_Checklist_History];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Application_Collateral];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Application_Compliance_Verification];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Application_DBR_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Application_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Application_PJP];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Application_PSC_Valuation];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Application_Purchase_Asset];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Application_To_Collateral_Mapping];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Application_To_Guarantor_Mapping];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Product];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Product_Checklist];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Loan_Utilization_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Lock_Transactions];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Lookup_10_23];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Organization];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Organization_Configurations];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Organization_Contact_Persons];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Other_Outstanding_Loan_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Otp];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Payments];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Person];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Person_Address_Contact];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Person_Expense_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Person_Income_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Person_National_Identifier];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Person_Profession_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Person_To_Address_Mapping];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Person_To_Person_Relationship];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Product_Checklist];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Product_Cycle];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Product_Mapping];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Product_Parameters];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Product_Rate_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Product_Rule];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Product_State_Rule_Mapping];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_PSC_Question_Response];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_PSC_Questions_Master];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Role_Branch_Email_Mapping];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Role_Entity_Privilege_Mapping];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_School_Asset_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_School_Grade_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_School_Loan_Application_Detail];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Section];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Section_Entity_Mapping];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Tenant_Field_Setup_23];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Tenant_Field_Setup_Temp];
+ALTER SCHEMA graveyard TRANSFER [dbo].[Tmx_Tenant_Field_Setup_Temp$];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Time_Zone];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Transaction_Detail_STG];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_User_Reconciliation_Log];
+ALTER SCHEMA graveyard TRANSFER [dbo].[TmX_Workflow_Log];
+ALTER SCHEMA graveyard TRANSFER [dbo].[Trans_Invoice];
+ALTER SCHEMA graveyard TRANSFER [dbo].[Transaction_Detail_STG_POSTSCNRO];
+ALTER SCHEMA graveyard TRANSFER [dbo].[update_parents_temp];

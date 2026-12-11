@@ -57,9 +57,8 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     public DbSet<TransactionStakeholder>   TransactionStakeholders  => Set<TransactionStakeholder>();
     public DbSet<TransactionCustomerSnapshot> TransactionCustomerSnapshots => Set<TransactionCustomerSnapshot>();
     public DbSet<CustomerBankingDetail>    CustomerBankingDetails   => Set<CustomerBankingDetail>();
-    public DbSet<ApplicationChecklist>     ApplicationChecklists    => Set<ApplicationChecklist>();
+    // ApplicationChecklist / ApplicationDeviationView removed (DB cleanup wave 5).
     public DbSet<ApplicationRemark>        ApplicationRemarks       => Set<ApplicationRemark>();
-    public DbSet<ApplicationDeviationView> ApplicationDeviations    => Set<ApplicationDeviationView>();
 
     // Slice 6 Step 2: Dynamic-form (tabs + fields per product).
     public DbSet<Tab>                      Tabs                     => Set<Tab>();
@@ -86,10 +85,9 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     public DbSet<TransactionFlag>         TransactionFlags         => Set<TransactionFlag>();
     public DbSet<TransactionFlagHistory>  TransactionFlagHistories => Set<TransactionFlagHistory>();
     public DbSet<FlagRule>                FlagRules                => Set<FlagRule>();
-    public DbSet<ReferenceList>           ReferenceLists           => Set<ReferenceList>();
-    public DbSet<ReferenceListValue>      ReferenceListValues      => Set<ReferenceListValue>();
-    public DbSet<SanctionedCountry>       SanctionedCountries      => Set<SanctionedCountry>();
-    public DbSet<ScreeningGood>           ScreeningGoods           => Set<ScreeningGood>();
+    // ReferenceList / ReferenceListValue / ScreeningGood / SanctionedCountry removed
+    // (DB cleanup waves 3-4): superseded by the normalized ReferenceType/Value model;
+    // tables quarantined. Sanctioned-country checks read TypeCode SANCTIONED_COUNTRIES.
     public DbSet<ReferenceType>           ReferenceTypes           => Set<ReferenceType>();
     public DbSet<ReferenceValue>          ReferenceValues          => Set<ReferenceValue>();
     public DbSet<ReferenceValueTypeMap>   ReferenceValueTypeMaps   => Set<ReferenceValueTypeMap>();

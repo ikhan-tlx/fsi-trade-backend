@@ -1,6 +1,57 @@
 # Database Cleanup Plan — Phase 1 (Identification & Staged Deletion)
 
-**Status:** Phase 1 planning — awaiting live DB inventory run
+**Status:** Option A quarantine EXECUTED 24-Nov-2026 — 258 objects moved to `graveyard`, zero
+failures. See `PHASE1_EXECUTION_RESULT.md` for execution detail, rollback and QA handoff.
+Soak period running; REVIEW set (47) held in dbo pending clean usage-stat re-checks.
+
+---
+
+## 0. Live classification results (24-Nov-2026)
+
+`02_classify.sql` run against WAQASKHAN\SQLEXPRESS / ICBC_DEMO
+(full output: `database/cleanup/classify_output.txt`):
+
+| Verdict | Objects | Breakdown |
+|---|---|---|
+| **KEEP** | **105** | 79 tables, 16 synonyms (15 workflow-compat + sysdiagrams-era), 5 SPs, 4 views, 1 sequence |
+| **DROP_CANDIDATE** | **258** | 163 tables, 52 stored procedures, 33 views, 9 functions, 1 sequence |
+| **REVIEW** (accessed < 30 days) | **47** | all tables |
+| **Total user objects** | **410** | |
+
+**Reduction: 258 objects (63%) quarantinable now; up to 305 (74%) if the 47 REVIEW items
+resolve to drop. End state: ~105–150 objects.**
+
+Key finding: the database hosts the remains of an entire retired product line (loan
+origination / account opening) plus the legacy backend's infrastructure. Recognisable dead
+families in the 258:
+
+- **Hangfire job storage** (legacy backend scheduler): AggregatedCounter, Counter, Hash, Job,
+  JobParameter, JobQueue, List, Schema, Server, State…
+- **Credit-bureau / loan era**: eCIB_* (8+ tables), MFCIB_Detail, Loan_App_Log,
+  SA_AutoSalary_File, Invoice_Store, Price_Details, HS_Code_Pricing…
+- **Legacy dashboard SPs**: sp_dashboard_* (15+), sp_daily_credit_report, sp_credit_summary,
+  sp_application_status_report…
+- **Hazardous leftovers**: DropWorkflowInbox / DropWorkflowProcess utility procs,
+  ETPM_before_aleena_procedure_temp, REPO_SCREENING_GOODS_bkp, Batch_Data_Insert.
+- **SSMS artefacts**: sp_*diagram* procs + sysdiagrams.
+- **Legacy workflow views** (superseded by EF access): TmX_Workflow_VW,
+  TmX_Workflow_Application_VW/_VW2, TmX_Workflow_History_VW.
+
+The 47 REVIEW tables are mostly TmX_Account_*/TmX_Customer_* loan-era tables showing recent
+access — likely polluted by local e2e/cleanup test scripts run in the same window, not by the
+application. Action: re-check `dm_db_index_usage_stats` after a quiet day before reclassifying.
+
+### Revised execution: quarantine in two waves
+
+- **Wave 1 (low-controversy, ~200+ objects):** the recognisable dead families above — backup/_bkp
+  copies, Hangfire set, eCIB/loan era, dashboard SPs, diagram procs, Drop* utilities, legacy
+  workflow views. One review pass, one TRANSFER batch.
+- **Wave 2 (rest of the 258):** remaining candidates after a walkthrough of the list.
+- **REVIEW 47:** stay in dbo until usage stats are re-checked clean twice; then join Wave 2.
+- Soak 2 weeks (app + all REPORT_TYPE reports + auto-flag jobs + review scheduler), then
+  04_drop_graveyard.sql.
+
+**Status (original planning content below):** Phase 1 planning — live DB inventory now executed
 **Scope:** SQL Server application database (DefaultConnection) only.
 Oracle/OFSAA objects (`database/ofsaa-migrations`, `FCCM_Oracle_Atomic_DDL.sql`) are the FCCM side and are **out of scope** — they are retired with the Oracle provider at CMS cut-over, not by this cleanup.
 
@@ -62,25 +113,12 @@ TmX_Transaction_VW            (depends on WorkflowInbox — keep that dependency
 TmX_Application_Deviation_VW
 ```
 
-### 2.3 KEEP — workflow engine (OptimaJet 3.5) → moves to its own `workflow` schema
+### 2.3 KEEP — workflow engine (OptimaJet 3.5)
 
-Rule: **keep every object whose name starts with `Workflow` or `spWorkflow`.**
-The app maps 4 of them (ProcessScheme, ProcessInstance, Inbox, ProcessTransitionHistory); the
-runtime needs the rest (ProcessInstanceStatus, ProcessInstancePersistence, ProcessTimer,
-GlobalParameter, Scheme, Runtime, Sync, ApprovalHistory, `spWorkflowProcessResetRunningStatus`, …).
-
-**Schema isolation (implemented):** the pinned v3.5.0 `MSSQLProvider` supports a schema argument
-(`MSSQLProvider(connectionString, schema)` — verified against the DLL metadata), so the engine is
-moved out of `dbo` into a dedicated `workflow` schema:
-
-- Migration `database/migrations/2026_11_068_MoveWorkflowEngineToWorkflowSchema.sql` — creates the
-  schema, transfers all `Workflow%`/`spWorkflow%` objects, re-points `dbo.TmX_Transaction_VW` at
-  `workflow.WorkflowInbox`, and reports any other dbo module still referencing the old names.
-- Code (deploy AFTER the migration, same maintenance window): `WorkflowSchema.cs` (constant
-  `"workflow"`), both `MSSQLProvider` calls in `WorkflowRuntimeFactory`, and the four EF
-  `ToTable(..., schema)` mappings.
-- After the move, classification simplifies: everything in schema `workflow` is engine-owned and
-  KEEP; any leftover `dbo.Workflow%` object would itself be a drop candidate.
+**Done and validated** (out of this plan's remaining scope): all engine objects live in the
+dedicated `workflow` schema (migrations 2026_11_068 + 068b with dbo compatibility synonyms),
+E2E-sanity passed 20-Nov-2026. Rule for classification: everything in schema `workflow`, every
+`Workflow%`/`spWorkflow%` name, and the 15 dbo synonyms are KEEP.
 
 ### 2.4 KEEP — other object types
 

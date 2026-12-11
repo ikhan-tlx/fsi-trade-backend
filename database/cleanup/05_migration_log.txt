@@ -1,0 +1,8 @@
+﻿OK checklist 4 -> txn TLX00200000515 (Transaction/TLX00200000515/4d5f161884d84cb282f2cf8a16b188f5.pdf, 41348 bytes)
+OK checklist 5 -> txn TLX00200000515 (Transaction/TLX00200000515/486b86a1b2e2444a9a7b111847bd970e.pdf, 41348 bytes)
+OK checklist 28 -> txn TLX00200000517 (Transaction/TLX00200000517/8217e7d9d0674c0ca751355126d2f952.pdf, 41348 bytes)
+OK checklist 101 -> txn TLX00200000523 (Transaction/TLX00200000523/a94ad7b009fb4447b5abb75c5f33c9ec.pdf, 41348 bytes)
+OK checklist 102 -> txn TLX00200000523 (Transaction/TLX00200000523/6e8ebdbaa5634047a1f65fc0e0cdf6cd.pdf, 41348 bytes)
+OK checklist 103 -> txn TLX00200000523 (Transaction/TLX00200000523/0bb5cc70ab284da28724dd4fd365652e.pdf, 41348 bytes)
+OK checklist 125 -> txn TLX00200000524 (Transaction/TLX00200000524/7bacc1ac2aab418fa27d1acb67759fee.pdf, 41348 bytes)
+OK checklist 188 -> txn TLX00200000525 (Transaction/TLX00200000525/1359da2b04054ef3956ec5c58cc90506.png, 70080 bytes)

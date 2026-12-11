@@ -1,0 +1,9 @@
+Document_ID Original_File_Name Stored_File_Name Mime_Type Storage_Provider_Lkp_ID Storage_Relative_Path Tenant_ID Uploaded_By
+----------- ------------------ ---------------- --------- ----------------------- --------------------- --------- -----------
+8 QA_phase1_regression.txt 141dfcb972134b11be02d4a5dc2760d8.txt text/plain 131273 Transaction/TLX00200001101/141dfcb972134b11be02d4a5dc2760d8.txt 245 0aa3bab4-6ea7-42eb-8786-54df4167fadf
+7 MIB-IFZM_MNTS_TXN_MAP Table 1.xlsx e017076b5b154096ac9ed2b64e3d949a.xlsx application/vnd.openxmlformats-officedocument.spreadsheetml.sheet 131273 Transaction/TLX00200001092/e017076b5b154096ac9ed2b64e3d949a.xlsx 245 0aa3bab4-6ea7-42eb-8786-54df4167fadf
+Lookup_ID Lookup_Name Hidden_Value
+--------- ----------- ------------
+131273 Local Disk LOCAL_DISK
+131274 Azure Blob AZURE_BLOB
+131275 Amazon S3 S3

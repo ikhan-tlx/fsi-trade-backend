@@ -58,9 +58,9 @@ public interface IApplicationDbContext
     DbSet<TransactionStakeholder>  TransactionStakeholders  { get; }
     DbSet<TransactionCustomerSnapshot> TransactionCustomerSnapshots { get; }
     DbSet<CustomerBankingDetail>   CustomerBankingDetails   { get; }
-    DbSet<ApplicationChecklist>    ApplicationChecklists    { get; }
+    // ApplicationChecklist / ApplicationDeviationView removed (DB cleanup wave 5):
+    // legacy rule-engine + attachment-checklist payload; tables quarantined.
     DbSet<ApplicationRemark>       ApplicationRemarks       { get; }
-    DbSet<ApplicationDeviationView> ApplicationDeviations   { get; }
 
     // Slice 6 Step 2: Dynamic-form (tabs + fields per product).
     DbSet<Tab>                     Tabs                     { get; }
@@ -88,10 +88,9 @@ public interface IApplicationDbContext
     DbSet<TransactionFlagHistory>  TransactionFlagHistories { get; }
     // 2026_06_040 — Auto Flag rule engine.
     DbSet<FlagRule>                FlagRules                { get; }
-    DbSet<ReferenceList>           ReferenceLists           { get; }
-    DbSet<ReferenceListValue>      ReferenceListValues      { get; }
-    DbSet<SanctionedCountry>       SanctionedCountries      { get; }
-    DbSet<ScreeningGood>           ScreeningGoods           { get; }
+    // ReferenceList / ReferenceListValue / ScreeningGood / SanctionedCountry removed
+    // (DB cleanup waves 3-4): superseded by the normalized ReferenceType/Value model;
+    // tables quarantined. Sanctioned-country checks read TypeCode SANCTIONED_COUNTRIES.
     DbSet<ReferenceType>           ReferenceTypes           { get; }
     DbSet<ReferenceValue>          ReferenceValues          { get; }
     DbSet<ReferenceValueTypeMap>   ReferenceValueTypeMaps   { get; }

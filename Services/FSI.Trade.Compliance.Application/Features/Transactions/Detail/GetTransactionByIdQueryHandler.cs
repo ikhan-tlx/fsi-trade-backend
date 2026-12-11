@@ -101,16 +101,12 @@ public class GetTransactionByIdQueryHandler
             .GroupBy(b => b.CustomerMasterId!.Value)
             .ToDictionary(g => g.Key, g => g.ToList());
 
-        // ---------- 4. Checklist, remarks, deviations (all filtered by Module_Code = "5") ----------
-        var checklist  = await _db.ApplicationChecklists.AsNoTracking()
-                            .Where(c => c.TransactionId == id && c.ModuleCode == TransactionModuleCode)
-                            .ToListAsync(ct);
+        // ---------- 4. Remarks (filtered by Module_Code = "5") ----------
+        // Checklist + deviation reads removed (DB cleanup wave 5): legacy
+        // rule-engine/attachment payload, dead in the revamped FE.
         var remarks    = await _db.ApplicationRemarks.AsNoTracking()
                             .Where(r => r.TransactionId == id && r.ModuleCode == TransactionModuleCode)
                             .OrderByDescending(r => r.CreatedDate)
-                            .ToListAsync(ct);
-        var deviations = await _db.ApplicationDeviations.AsNoTracking()
-                            .Where(d => d.TransactionId == id && d.ModuleCode == TransactionModuleCode)
                             .ToListAsync(ct);
 
         // ---------- 4.4 Product summary (Slice 10 §7.6) ----------
@@ -298,16 +294,10 @@ public class GetTransactionByIdQueryHandler
                 udfData = ParseJson(s.UdfData)
             }).ToList(),
 
-            checklist = checklist.Select(c => new ChecklistDto
-            {
-                applicationChecklistId = c.ApplicationChecklistId,
-                tabId                  = c.TabId,
-                checklistTypeLkp       = c.ChecklistTypeLkp,
-                attachmentUrl          = c.AttachmentUrl,
-                verificationRequired   = c.VerificationRequired,
-                verificationOutcomeLkp = c.VerificationOutcomeLkp,
-                userId                 = c.UserId
-            }).ToList(),
+            // checklist/deviations removed (DB cleanup wave 5): legacy rule-engine +
+            // attachment-checklist payload — never rendered by the revamped FE.
+            // Reachable legacy attachments were migrated to TmX_Document (see
+            // docs/db-cleanup/PHASE1_EXECUTION_RESULT.md §11).
 
             remarks = remarks.Select(r => new RemarkDto
             {
@@ -318,17 +308,6 @@ public class GetTransactionByIdQueryHandler
                 userId              = r.UserId,
                 createdDate         = r.CreatedDate,
                 createdBy           = r.CreatedBy
-            }).ToList(),
-
-            deviations = deviations.Select(d => new DeviationDto
-            {
-                deviationId     = d.DeviationId,
-                approvalId      = d.ApprovalId,
-                creator         = d.Creator,
-                ruleName        = d.RuleName,
-                ruleMessage     = d.RuleMessage,
-                deviationAction = d.DeviationAction,
-                userId          = d.UserId
             }).ToList(),
 
             flags = flags,

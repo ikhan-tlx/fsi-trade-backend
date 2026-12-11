@@ -38,7 +38,9 @@ INSERT INTO #Keep (name, reason) VALUES
 -- Views
 ('TmX_Transaction_VW','EF view'),('TmX_Application_Deviation_VW','EF view'),
 -- Sequence
-('TmX_Transaction_Sequence','raw SQL NEXT VALUE FOR');
+('TmX_Transaction_Sequence','raw SQL NEXT VALUE FOR'),
+('TmX_Request_Type','FK anchor: TmX_Request.Request_Type_Code validates against it + seed migrations'),
+('TmX_Tenant','FK referential anchor for live TenantId inserts (notifications/requests/documents)');
 
 /* ---- B. Build inventory with initial verdict ------------------------------- */
 IF OBJECT_ID('tempdb..#Inv') IS NOT NULL DROP TABLE #Inv;
